@@ -1,6 +1,7 @@
-import { ChevronDown, User, Settings, Layers, LogOut, Zap, ZapOff, Wifi, WifiOff, RefreshCw } from 'lucide-react';
+import { User, Zap, ZapOff, Wifi, WifiOff, RefreshCw } from 'lucide-react';
 import type { UserProfile } from '../types';
 import { resolveImageUrl } from '../shared/offlineDb';
+import { KBSAccountMenu } from '../shared/auth/KBSAccountMenu';
 
 export interface HeaderProps {
   user: UserProfile | null;
@@ -25,8 +26,6 @@ export default function Header({
   loadingSession,
   activeTab,
   setActiveTab,
-  showDropdown,
-  setShowDropdown,
   handleSignIn,
   handleSignOut,
   performanceMode,
@@ -87,15 +86,26 @@ export default function Header({
             </button>
           </li>
           {user && (
-            <li>
-              <button 
-                className={`nav-link ${activeTab === 'developer' ? 'active' : ''}`}
-                onClick={() => setActiveTab('developer')}
-                style={{ background: 'none', border: 'none' }}
-              >
-                {user.role === 'pending' ? 'Access Pending' : 'Developer Portal'}
-              </button>
-            </li>
+            <>
+              <li>
+                <button 
+                  className={`nav-link ${activeTab === 'profile' ? 'active' : ''}`}
+                  onClick={() => setActiveTab('profile')}
+                  style={{ background: 'none', border: 'none' }}
+                >
+                  Profile
+                </button>
+              </li>
+              <li>
+                <button 
+                  className={`nav-link ${activeTab === 'developer' ? 'active' : ''}`}
+                  onClick={() => setActiveTab('developer')}
+                  style={{ background: 'none', border: 'none' }}
+                >
+                  {user.role === 'pending' ? 'Access Pending' : 'Developer Portal'}
+                </button>
+              </li>
+            </>
           )}
         </ul>
       </nav>
@@ -174,69 +184,12 @@ export default function Header({
             animation: 'spin 1s linear infinite'
           }} />
         ) : user ? (
-          <div className="user-menu-container">
-            <button 
-              className="user-profile-badge" 
-              onClick={() => setShowDropdown(!showDropdown)}
-              style={{ border: 'none', color: '#fff', font: 'inherit' }}
-            >
-              <div className="avatar">
-                {user.displayName ? user.displayName[0].toUpperCase() : 'U'}
-              </div>
-              <span className="username">{user.displayName}</span>
-              <ChevronDown className="user-menu-chevron" size={14} style={{ opacity: 0.6 }} />
-            </button>
-
-            {showDropdown && (
-              <div className="dropdown-menu glass-panel">
-                <div className="dropdown-header">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <div className="avatar" style={{ width: '18px', height: '18px', fontSize: '0.6rem' }}>
-                      {user.avatarUrl.length === 1 ? user.avatarUrl : user.avatarUrl[0]}
-                    </div>
-                    <span style={{ fontWeight: 600, fontSize: '0.9rem', color: '#fff' }}>{user.displayName}</span>
-                  </div>
-                  <div className="dropdown-email" style={{ marginTop: '4px' }}>{user.email}</div>
-                  {user.role && (
-                    <div style={{ marginTop: '6px' }}>
-                      <span style={{
-                        fontSize: '0.65rem',
-                        fontWeight: 700,
-                        padding: '2px 6px',
-                        borderRadius: '8px',
-                        background: user.role === 'admin' ? 'rgba(168, 85, 247, 0.2)' : user.role === 'developer' ? 'rgba(6, 182, 212, 0.2)' : 'rgba(234, 179, 8, 0.2)',
-                        color: user.role === 'admin' ? 'var(--purple)' : user.role === 'developer' ? 'var(--cyan)' : 'var(--orange)',
-                        border: '1px solid currentColor',
-                        letterSpacing: '0.5px'
-                      }}>
-                        {user.role === 'admin' ? 'SITE ADMIN' : user.role === 'developer' ? 'DEVELOPER' : 'PENDING'}
-                      </span>
-                    </div>
-                  )}
-                  <div style={{
-                    fontSize: '0.7rem',
-                    fontFamily: 'var(--font-mono)',
-                    color: 'var(--cyan)',
-                    marginTop: '4px'
-                  }}>
-                    Level {user.level} ({user.xp % 500} / 500 XP)
-                  </div>
-                </div>
-                <button className="dropdown-item" onClick={() => { setActiveTab('profile'); setShowDropdown(false); }}>
-                  <User size={16} /> My KBS Profile
-                </button>
-                <button className="dropdown-item" onClick={() => { setActiveTab('developer'); setShowDropdown(false); }}>
-                  <Settings size={16} /> {user.role === 'pending' ? 'Access Pending' : 'Developer Portal'}
-                </button>
-                <button className="dropdown-item" onClick={() => { setActiveTab('library'); setShowDropdown(false); }}>
-                  <Layers size={16} /> My Library
-                </button>
-                <button className="dropdown-item dropdown-item-danger" onClick={handleSignOut}>
-                  <LogOut size={16} /> Sign Out
-                </button>
-              </div>
-            )}
-          </div>
+          <KBSAccountMenu
+            clientId="kbs-cloud"
+            user={user}
+            onLocalLogout={handleSignOut}
+            themeColor="#06b6d4"
+          />
         ) : (
           <button className="btn btn-outline-cyan btn-sm sign-in-btn" onClick={handleSignIn}>
             <User size={16} />

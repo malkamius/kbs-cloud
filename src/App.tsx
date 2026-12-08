@@ -13,7 +13,7 @@ import PrivacyPolicy from './components/PrivacyPolicy';
 import Downloads from './components/Downloads';
 import TestCatalog from './components/TestCatalog';
 import { Gamepad2, Layers, Settings, User as UserIcon, Download, FlaskConical } from 'lucide-react';
-import { startSSOBackgroundCheck } from './shared/auth/sso-helper';
+import { startSSOBackgroundCheck, redirectToSSO, markLocalSignOut } from './shared/auth/sso-helper';
 import { OfflineManager } from './shared/offlineDb';
 
 // Helper to parse current URL hash and query string params
@@ -534,22 +534,19 @@ export default function App() {
         }
       }, 1000);
     } else {
-      const redirectUri = encodeURIComponent(`${window.location.origin}/api/auth/callback`);
-      window.location.href = `${authUrl}/api/auth/authorize?client_id=kbs-cloud&redirect_uri=${redirectUri}`;
+      redirectToSSO('kbs-cloud');
     }
   };
 
   const handleSignOut = async () => {
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
+      markLocalSignOut('kbs-cloud');
       setUser(null);
       OfflineManager.saveProfileCache(null);
       setShowDropdown(false);
       setActiveTab('store');
       showToastMsg('Logged out from hub successfully.', 'success');
-      
-      const authUrl = getAuthServerUrl();
-      window.location.href = `${authUrl}/api/auth/logout?redirect_uri=${encodeURIComponent(window.location.origin)}`;
     } catch {
       showToastMsg('Failed to log out cleanly.', 'error');
     }

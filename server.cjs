@@ -118,9 +118,6 @@ app.get('/api/auth/callback', async (req, res) => {
   };
 
   const existingSessionId = req.cookies['hub_session_id'];
-  if (existingSessionId && sessions.has(existingSessionId)) {
-    return sendSuccess(isIframe);
-  }
 
   if (processedAuthCodes.has(code)) {
     const prevSessionId = processedAuthCodes.get(code);
@@ -164,6 +161,11 @@ app.get('/api/auth/callback', async (req, res) => {
 
     // Ensure single existing profile is admin
     await ensureSingleUserIsAdmin();
+
+    // Remove any existing local session before creating the new one (e.g. account switch)
+    if (existingSessionId) {
+      sessions.delete(existingSessionId);
+    }
 
     // Create local session ID
     const sessionId = crypto.randomBytes(32).toString('hex');
