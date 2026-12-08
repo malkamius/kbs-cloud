@@ -95,7 +95,7 @@ export default function TermsOfService({ onBack }: TermsOfServiceProps) {
 
           <Section title="1. ACCEPTANCE OF TERMS">
             By accessing or using KBS Cloud ("the Hub" or "the Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree, please do not use the Hub. KBS Cloud is an open-source project licensed under the MIT License.
-            <p>HiFiGemini uses YouTube API Services. By using HiFiGemini, you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. The <a href="https://hifigemini.kbs-cloud.com/terms">HiFiGemini Terms of Service</a> also apply.</p>
+            <p>Dial & Drift uses YouTube API Services. By using Dial & Drift, you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. The <a href="https://dialanddrift.stream/terms">Dial & Drift Terms of Service</a> also apply.</p>
           </Section>
 
           <Section title="2. DESCRIPTION OF SERVICE">

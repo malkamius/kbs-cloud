@@ -553,7 +553,7 @@ async function seedDefaultApps() {
 
   await insertAppIfMissing({
     id: 'hifigemini',
-    title: 'HiFiGemini',
+    title: 'Dial & Drift',
     developer: 'KBS Cloud',
     publisher: 'KBS Cloud',
     release_date: 'November 2026',
@@ -568,7 +568,7 @@ async function seedDefaultApps() {
     systemRequirements: {
       os: 'Windows 10/11, macOS 12+, Ubuntu 22.04+'
     },
-    prod_url: 'https://hifigemini.kbs-cloud.com',
+    prod_url: 'https://dialanddrift.stream',
     dev_url: 'http://127.0.0.1:13015',
     github_url: '',
     download_url: '',
@@ -577,10 +577,37 @@ async function seedDefaultApps() {
     isOnline: true,
     isMultiplayer: false,
     app_token: 'hifigemini_app_token',
-    website: 'https://hifigemini.kbs-cloud.com',
+    website: 'https://dialanddrift.stream',
     build_urls: {},
     google_scopes: 'https://www.googleapis.com/auth/youtube.readonly'
   });
+
+  await insertAppIfMissing({
+    "id": "kbs-learn",
+    "title": "KBS Learn",
+    "developer": "KBS Cloud",
+    "publisher": "KBS Cloud",
+    "description": "Printable books, puzzles and student learning profiles.",
+    "full_description": "Practice offline and optionally sync student progress through KBS Cloud.",
+    "tags": [
+        "Education"
+    ],
+    "features": [
+        "Offline practice",
+        "Student profiles"
+    ],
+    "systemRequirements": {
+        "browser": "Modern web browser"
+    },
+    "prod_url": "https://learn.kbs-cloud.com",
+    "dev_url": "http://localhost:5173",
+    "website": "https://learn.kbs-cloud.com",
+    "isOnline": true,
+    "isMultiplayer": false,
+    "isPublished": false,
+    "google_scopes": "",
+    "icon": "\ud83d\udcda"
+});
 
   // 3. Seed Achievements
   const achievementsList = [
